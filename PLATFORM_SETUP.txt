@@ -1,0 +1,1 @@
+Flutter CLI not available in packaging environment; run `flutter create --platforms=android .` after extracting.
