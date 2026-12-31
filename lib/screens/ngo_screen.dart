@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../services/app_state.dart';
+import 'admin_screen.dart';
 import 'donation_form_screen.dart';
 
 class NgoScreen extends StatefulWidget {
@@ -29,6 +30,16 @@ class _NgoScreenState extends State<NgoScreen> {
           'Zakat / Fitra & Sadqaat',
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
+        actions: [
+          IconButton(
+            tooltip: 'Admin Panel',
+            icon: const Icon(Icons.admin_panel_settings_outlined),
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const AdminScreen()),
+            ),
+          ),
+        ],
       ),
       body: ListView(
         padding: const EdgeInsets.all(18),
@@ -67,8 +78,16 @@ class _NgoScreenState extends State<NgoScreen> {
                 contentPadding: const EdgeInsets.all(14),
                 leading: CircleAvatar(
                   radius: 25,
-                  backgroundColor: ngo.brandColor.withValues(alpha: 0.12),
-                  child: Icon(ngo.icon, color: ngo.brandColor),
+                  backgroundColor: ngo.brandColor.withValues(alpha: 0.10),
+                  child: ClipOval(
+                    child: Image.asset(
+                      ngo.logoAsset,
+                      width: 46,
+                      height: 46,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) => Icon(ngo.icon, color: ngo.brandColor),
+                    ),
+                  ),
                 ),
                 title: Text(ngo.name, style: const TextStyle(fontWeight: FontWeight.bold)),
                 subtitle: Padding(

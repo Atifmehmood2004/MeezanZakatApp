@@ -11,6 +11,7 @@ class Ngo {
   final String bank;
   final IconData icon;
   final Color brandColor;
+  final String logoAsset;
 
   const Ngo({
     required this.name,
@@ -20,6 +21,7 @@ class Ngo {
     required this.bank,
     required this.icon,
     required this.brandColor,
+    this.logoAsset = 'assets/images/ngos/default_ngo.png',
   });
 
   String get categoryLabel => categories.join(' • ');
@@ -30,7 +32,7 @@ class Ngo {
 class AppState extends ChangeNotifier {
   final DatabaseService database = DatabaseService();
 
-  final List<Ngo> ngos = const [
+  final List<Ngo> _defaultNgos = const [
     Ngo(
       name: 'Alamgir Welfare Trust',
       categories: ['Zakat', 'Donation'],
@@ -39,6 +41,7 @@ class AppState extends ChangeNotifier {
       bank: 'Meezan Bank',
       icon: Icons.volunteer_activism,
       brandColor: Color(0xFF16845B),
+      logoAsset: 'assets/images/ngos/alamgir.png',
     ),
     Ngo(
       name: 'Omair Sana Welfare Foundation',
@@ -57,6 +60,7 @@ class AppState extends ChangeNotifier {
       bank: 'Meezan Bank',
       icon: Icons.local_hospital,
       brandColor: Color(0xFF00695C),
+      logoAsset: 'assets/images/ngos/indus_hospital.png',
     ),
     Ngo(
       name: 'Afzaal Memorial Thalassemia Foundation',
@@ -66,6 +70,7 @@ class AppState extends ChangeNotifier {
       bank: 'Meezan Bank',
       icon: Icons.medical_services_outlined,
       brandColor: Color(0xFFD32F2F),
+      logoAsset: 'assets/images/ngos/afzaal_memorial.png',
     ),
     Ngo(
       name: 'Bait-us-Salam Welfare Trust',
@@ -75,6 +80,7 @@ class AppState extends ChangeNotifier {
       bank: 'Meezan Bank',
       icon: Icons.mosque_outlined,
       brandColor: Color(0xFF2E7D32),
+      logoAsset: 'assets/images/ngos/bait_us_salam.png',
     ),
     Ngo(
       name: 'The Citizens Foundation',
@@ -84,6 +90,7 @@ class AppState extends ChangeNotifier {
       bank: 'Meezan Bank',
       icon: Icons.school_outlined,
       brandColor: Color(0xFF1B5E20),
+      logoAsset: 'assets/images/ngos/citizens_foundation.png',
     ),
     Ngo(
       name: 'Chhipa Welfare Association',
@@ -93,6 +100,7 @@ class AppState extends ChangeNotifier {
       bank: 'Meezan Bank',
       icon: Icons.health_and_safety,
       brandColor: Color(0xFF0277BD),
+      logoAsset: 'assets/images/ngos/chhipa.png',
     ),
     Ngo(
       name: 'Diya Pakistan',
@@ -102,6 +110,7 @@ class AppState extends ChangeNotifier {
       bank: 'Meezan Bank',
       icon: Icons.menu_book_outlined,
       brandColor: Color(0xFFEF6C00),
+      logoAsset: 'assets/images/ngos/diya_pakistan.png',
     ),
     Ngo(
       name: 'Kiran Foundation',
@@ -129,6 +138,7 @@ class AppState extends ChangeNotifier {
       bank: 'Meezan Bank',
       icon: Icons.diversity_3_outlined,
       brandColor: Color(0xFF6A1B9A),
+      logoAsset: 'assets/images/ngos/behbud.png',
     ),
     Ngo(
       name: 'The Cancer Foundation',
@@ -138,6 +148,7 @@ class AppState extends ChangeNotifier {
       bank: 'Meezan Bank',
       icon: Icons.favorite_border,
       brandColor: Color(0xFFAD1457),
+      logoAsset: 'assets/images/ngos/cancer_foundation.png',
     ),
     Ngo(
       name: 'Family Educational Services Foundation',
@@ -174,6 +185,7 @@ class AppState extends ChangeNotifier {
       bank: 'Meezan Bank',
       icon: Icons.account_balance_outlined,
       brandColor: Color(0xFF2E7D32),
+      logoAsset: 'assets/images/ngos/akhuwat.png',
     ),
     Ngo(
       name: 'Fatmid Foundation',
@@ -183,6 +195,7 @@ class AppState extends ChangeNotifier {
       bank: 'Meezan Bank',
       icon: Icons.water_drop_outlined,
       brandColor: Color(0xFFB71C1C),
+      logoAsset: 'assets/images/ngos/fatmid.png',
     ),
     Ngo(
       name: 'Saylani Welfare Trust',
@@ -201,6 +214,7 @@ class AppState extends ChangeNotifier {
       bank: 'Meezan Bank',
       icon: Icons.public_outlined,
       brandColor: Color(0xFF1565C0),
+      logoAsset: 'assets/images/ngos/alkhidmat.png',
     ),
     Ngo(
       name: 'LRBT',
@@ -219,6 +233,7 @@ class AppState extends ChangeNotifier {
       bank: 'Meezan Bank',
       icon: Icons.child_care_outlined,
       brandColor: Color(0xFFE91E63),
+      logoAsset: 'assets/images/ngos/childlife.png',
     ),
     Ngo(
       name: 'Ihsan Trust',
@@ -266,6 +281,33 @@ class AppState extends ChangeNotifier {
       brandColor: Color(0xFF5D4037),
     ),
   ];
+
+  final List<Ngo> customNgos = [];
+  List<Ngo> get ngos => [...customNgos, ..._defaultNgos];
+
+  void addFoundation({
+    required String name,
+    required String account,
+    required List<String> categories,
+    String? logoAsset,
+  }) {
+    customNgos.insert(
+      0,
+      Ngo(
+        name: name.trim(),
+        categories: categories,
+        description: 'Added via Meezan NGO Admin Panel.',
+        account: account.trim(),
+        bank: 'Meezan Bank',
+        icon: Icons.volunteer_activism,
+        brandColor: const Color(0xFF51246B),
+        logoAsset: (logoAsset != null && logoAsset.trim().isNotEmpty)
+            ? logoAsset.trim()
+            : 'assets/images/ngos/default_ngo.png',
+      ),
+    );
+    notifyListeners();
+  }
 
   List<Donation> donations = [];
   final favorites = <String>{};
